@@ -109,7 +109,8 @@ app.post('/api/recipes', (req, res) => {
   );
 });
 
-// Delete recipe
+
+ // Delete recipe
 app.delete('/api/recipes/:id', (req, res) => {
   const { id } = req.params;
 
@@ -130,9 +131,7 @@ app.delete('/api/recipes/:id', (req, res) => {
         });
       }
 
-      res.json({
-        message: 'Recipe deleted successfully'
-      });
+      return res.status(204).send();
     }
   );
 });
